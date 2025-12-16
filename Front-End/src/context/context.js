@@ -12,7 +12,7 @@ export const MyProvider = ({ children }) => {
 
   const getRecipes = async () => {
     try {
-      const result = await axios.get("http://localhost:5000/Recipe");
+      const result = await axios.get("https://recipe-hub-tawny.vercel.app/Recipe");
       setRecipes(result.data);
       console.log("Recipes ------->", result.data);
       // getRecipes();
@@ -27,7 +27,7 @@ export const MyProvider = ({ children }) => {
     if (key) {
       try {
         setLoading(true);
-        let result = await fetch(`http://localhost:5000/search/${key}`);
+        let result = await fetch(`https://recipe-hub-tawny.vercel.app/search/${key}`);
         result = await result.json();
         if (result) {
           setRecipes(result);
@@ -44,7 +44,7 @@ export const MyProvider = ({ children }) => {
 
   const saver = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/saved-recipes");
+      const res = await axios.get("https://recipe-hub-tawny.vercel.app/saved-recipes");
 
       const formattedData = res.data.map((recipe) => ({
         id: recipe._id,

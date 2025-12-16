@@ -22,7 +22,7 @@ function EditRecipe({ recipeId }) {
 
   const getRecipe = async (id) => {
     try {
-      const res = await axios.get(`http://localhost:5000/Recipe/${id}`);
+      const res = await axios.get(`https://recipe-hub-tawny.vercel.app/Recipe/${id}`);
       const parsedData = {
         ...res.data,
         steps: JSON.parse(res.data.steps),
@@ -47,7 +47,7 @@ function EditRecipe({ recipeId }) {
   const handleSave = async () => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/recipes/${recipeId}`,
+        `https://recipe-hub-tawny.vercel.app/recipes/${recipeId}`,
         recipe
       );
       toast.success("Recipe updated successfully");

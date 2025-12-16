@@ -33,7 +33,7 @@ function Add() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/AddRecipe",
+        "https://recipe-hub-tawny.vercel.app/AddRecipe",
         formData,
         {
           headers: {

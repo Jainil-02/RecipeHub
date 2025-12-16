@@ -25,7 +25,7 @@ function Explore() {
     if (key) {
       try {
         setLoading(true);
-        let result = await fetch(`http://localhost:5000/search/${key}`);
+        let result = await fetch(`https://recipe-hub-tawny.vercel.app/search/${key}`);
         result = await result.json();
         if (result) {
           setRecipes1(result);
@@ -43,7 +43,7 @@ function Explore() {
   const handleDelete = async (id) => {
     try {
       const response = await axios.delete(
-        `http://localhost:5000/recipes/${id}`
+        `https://recipe-hub-tawny.vercel.app/recipes/${id}`
       );
       if (response.status === 200) {
       } else {
@@ -77,7 +77,7 @@ function Explore() {
                 <div className="col" key={index}>
                   <div className="Ecard h-100">
                     <img
-                      src={`http://localhost:5000/${item.photo}`}
+                      src={`https://recipe-hub-tawny.vercel.app/${item.photo}`}
                       className="card-img-top"
                       alt="Recipe"
                     />

@@ -11,7 +11,7 @@ function Explore() {
 
   const deletes = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/saved-recipes/${id}`);
+      await axios.delete(`https://recipe-hub-tawny.vercel.app/saved-recipes/${id}`);
 
       setReci(reci.filter((recipe) => recipe.id !== id));
       toast.success("Recipe deleted successfully");
@@ -30,7 +30,7 @@ function Explore() {
                 <img
                   src={
                     d.photo
-                      ? `http://localhost:5000/${d.photo}`
+                      ? `https://recipe-hub-tawny.vercel.app/${d.photo}`
                       : imagePlaceholder
                   }
                   className="card-img-top"

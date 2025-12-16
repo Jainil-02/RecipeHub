@@ -1,15 +1,23 @@
-const express = require("express");
-const cors = require("cors");
-const Save = require("./Database/save");
+import express from "express";
+import dotenv from "dotenv";
+dotenv.config();
 
-require("./Database/Config");
-const User = require("./Database/User");
-const Recipe = require("./Database/Recipe");
+import cors from "cors";
+import multer from "multer";
+
+import Save from "./Database/save.js";
+import connectDB from "./Database/Config.js";
+import User from "./Database/User.js";
+import Recipe from "./Database/Recipe.js";
+
+
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 app.use("/uploads", express.static("uploads"));
+connectDB(); // 🔥 IMPORTANT
+
 app.get("/", (req, res) => {
   res.send("This is Backend");
 });
@@ -36,8 +44,6 @@ app.post("/Login", async (req, res) => {
 
 /* MULTER */
 
-const multer = require("multer");
-
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, "uploads/");
@@ -51,7 +57,6 @@ const upload = multer({ storage: storage });
 // Recipe model
 
 app.post("/AddRecipe", upload.single("photo"), async (req, res) => {
-  console.log("=====================>");
   try {
     console.log(req.file);
 
@@ -93,7 +98,6 @@ app.get("/Recipe", async (req, res) => {
 /* Get Recipe by Id Api */
 
 app.get("/Recipe/:id", async (req, res) => {
-  console.log("=============>");
   const id = req.params.id;
   try {
     let recipe = await Recipe.findById(id);
@@ -235,4 +239,13 @@ app.put("/recipes/:id", async (req, res) => {
   }
 });
 
-app.listen(5000, console.log("Server is running"));
+// app.listen(5000, console.log("Server is running"));
+// const PORT = process.env.PORT || 5000;
+
+// app.listen(PORT, () => {
+//   console.log(`Server running on port ${PORT}`);
+// });
+
+
+export default app;
+

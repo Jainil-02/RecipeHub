@@ -23,8 +23,7 @@ function Full() {
 
   const getRecipes = async (id) => {
     try {
-      const res = await axios.get(`http://localhost:5000/Recipe/${id}`);
-      console.log(res);
+      const res = await axios.get(`https://recipe-hub-tawny.vercel.app/Recipe/${id}`);
 
       const parsedData = {
         ...res.data,
@@ -39,7 +38,7 @@ function Full() {
 
   const saver = async () => {
     try {
-      const res = await axios.post(`http://localhost:5000/save`, {
+      const res = await axios.post(`https://recipe-hub-tawny.vercel.app/save`, {
         photo: recipes.photo,
         recipeTitle: recipes.recipeTitle,
         about: recipes.about,
@@ -58,7 +57,7 @@ function Full() {
   const handleDelete = async (id) => {
     try {
       const response = await axios.delete(
-        `http://localhost:5000/recipes/${id}`
+        `https://recipe-hub-tawny.vercel.app/recipes/${id}`
       );
 
       window.location.href = "/Explore";
@@ -75,7 +74,7 @@ function Full() {
   /*   const handleEdit = async () => {
     const id = localStorage.getItem("_Id");
     try {
-      const res = await axios.put(`http://localhost:5000/recipes/${id}`, {
+      const res = await axios.put(`https://recipe-hub-tawny.vercel.app/recipes/${id}`, {
         ...recipes,
       });
       toast.success("Recipe edited successfully");
@@ -89,7 +88,7 @@ function Full() {
       <div className="con">
         <div className="image-container">
           <img
-            src={`http://localhost:5000/${recipes.photo}`}
+            src={`https://recipe-hub-tawny.vercel.app/${recipes.photo}`}
             alt="Recipe"
             className="image"
           />

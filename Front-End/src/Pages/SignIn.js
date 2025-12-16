@@ -24,7 +24,7 @@ function SignIn() {
     console.log(name, email, password);
     // e.preventDefault();
     axios
-      .post("http://localhost:5000/Register", { name, email, password })
+      .post("https://recipe-hub-tawny.vercel.app/Register", { name, email, password })
       .then((result) => {
         console.log(result);
         localStorage.setItem("user", JSON.stringify(result));
